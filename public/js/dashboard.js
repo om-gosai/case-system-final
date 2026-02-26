@@ -52,7 +52,7 @@ async function loadCases(page = 1) {
 /* ================= PAGINATION ================= */
 
 function renderPagination(total) {
-  const pages = Math.ceil(total / 5);
+  const pages = Math.ceil(total / 8);
   const container = document.getElementById("pagination");
 
   if (pages <= 1) {
