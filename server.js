@@ -41,7 +41,7 @@ app.post("/api/login", (req, res) => {
 /* GET CASES (pagination + search + latest first) */
 app.get("/api/cases", auth, async (req, res) => {
   const { page = 1, search = "" } = req.query;
-  const limit = 5;
+  const limit = 8;
 
   const query = {
     $or: [
