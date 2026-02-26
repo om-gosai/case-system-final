@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Astha Clinic</title>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+    <!-- HEADER -->
+    <div class="flex justify-between mb-6">
+        <h1 class="text-2xl shadow rounded-xxl font-bold">Astha Clinic</h1>
+        <button onclick="logout()" class="bg-gray-200 px-4 py-2 shadow rounded-xxl rounded">Logout</button>
+    </div>
+
+    <!-- SEARCH + ADD BUTTON -->
+    <div class="flex justify-between mb-4">
+        <input id="search" onkeyup="loadCases()" class="border p-2 shadow rounded-xxl rounded w-1/3"
+            placeholder="Search by case no, name, village or phone...">
+
+        <button onclick="openModal()" class="bg-indigo-600 shadow rounded-xxl text-white px-4 py-2 rounded">
+            + Add Patient
+        </button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white shadow rounded-xxl overflow-hidden">
+
+        <table class="min-w-full text-sm text-left text-gray-700">
+
+            <thead class="bg-gray-100 text-gray-700 uppercase text-xs tracking-wider">
+                <tr>
+                    <th class="px-6 py-3 font-bold">Case No</th>
+                    <th class="px-6 py-3 font-bold">Name</th>
+                    <th class="px-6 py-3 font-bold">Village</th>
+                    <th class="px-6 py-3 font-bold">Phone</th>
+                    <th class="px-6 py-3 font-bold">Date</th>
+                    <th class="px-6 py-3 font-bold text-center">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableBody" class="divide-y divide-gray-200 bg-white">
+            </tbody>
+
+        </table>
+
+    </div>
+    <!-- PAGINATION -->
+    <div id="pagination" class="mt-4"></div>
+
+    <!-- ================= MODAL START ================= -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center">
+        <div class="bg-white p-6 rounded-xl w-96 shadow-xl">
+            <h2 id="modalTitle" class="text-xl font-bold mb-4">Add Case</h2>
+
+            <input id="caseNo" class="w-full border p-2 mb-2 rounded" placeholder="Case No">
+            <input id="name" class="w-full border p-2 mb-2 rounded" placeholder="Name">
+            <input id="village" class="w-full border p-2 mb-2 rounded" placeholder="Village">
+            <input id="phone" class="w-full border p-2 mb-2 rounded" placeholder="Phone">
+            <input id="date" type="date" class="w-full border p-2 mb-4 rounded">
+
+            <div class="flex justify-end space-x-2">
+                <button onclick="closeModal()" class="px-4 py-2 bg-gray-200 rounded">Cancel</button>
+                <button onclick="saveCase()" class="px-4 py-2 bg-indigo-600 text-white rounded">
+                    Save
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ================= MODAL END ================= -->
+
+    <!-- ================= TOAST START ================= -->
+    <div id="toast" class="fixed bottom-6 right-6 hidden bg-green-600 text-white px-4 py-2 rounded shadow-lg">
+        Success
+    </div>
+    <!-- ================= TOAST END ================= -->
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

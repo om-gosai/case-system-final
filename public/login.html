@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Case Management</title>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-96">
+        <h2 class="text-2xl font-bold mb-6 text-center">Case Management</h2>
+
+        <input id="username" placeholder="Email" class="w-full mb-3 p-3 border rounded-lg" />
+
+        <input id="password" type="password" placeholder="Password" class="w-full mb-5 p-3 border rounded-lg" />
+
+        <button onclick="login()" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700">
+            Sign In
+        </button>
+
+        <p class="text-sm mt-4 text-gray-500">
+            Demo: admin / admin123
+        </p>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>
