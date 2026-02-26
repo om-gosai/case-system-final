@@ -81,6 +81,26 @@ app.delete("/api/cases/:id", auth, async (req, res) => {
   res.json({ message: "Deleted" });
 });
 
-app.listen(process.env.PORT, () =>
-  console.log("Server running on port " + process.env.PORT),
-);
+// app.get("/", (req, res) => {
+//   res.sendFile(__dirname + "/public/login.html");
+// });
+
+// app.listen(process.env.PORT, () =>
+//   console.log("Server running on port " + process.env.PORT),
+// );
+
+const path = require("path");
+
+// Serve static files from public folder
+app.use(express.static(path.join(__dirname, "public")));
+
+// Root route → open login page
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "login.html"));
+});
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
+});
